@@ -5,12 +5,12 @@
     "description": "A custom Home Assistant integration that fetches random jokes from multiple sources and provides them as a sensor entity.",
     "default_branch": "main",
     "languages": {
-      "Python": 5,
+      "Python": 7,
       "JavaScript": 1
     },
     "topics": [],
     "licence": "MIT License",
-    "file_count": 22
+    "file_count": 26
   },
   "start_here": {
     "readme": "README.md",
@@ -19,7 +19,8 @@
     "decision_records": [],
     "build_config": [
       "custom_components/ha_jokes/manifest.json",
-      "hacs.json"
+      "hacs.json",
+      "pytest.ini"
     ],
     "source_roots": [
       "custom_components",
@@ -84,7 +85,7 @@
     {
       "path": "README.md",
       "title": "Home Assistant Jokes Integration",
-      "lines": 484,
+      "lines": 519,
       "headings": [
         {
           "level": 2,
@@ -125,6 +126,11 @@
           "level": 3,
           "text": "Joke Language",
           "anchor": "joke-language"
+        },
+        {
+          "level": 3,
+          "text": "German jokes",
+          "anchor": "german-jokes"
         },
         {
           "level": 2,
@@ -327,7 +333,7 @@
             "kind": "const",
             "name": "VERSION",
             "parent": "",
-            "signature": "VERSION = \"1.7.0\""
+            "signature": "VERSION = \"1.8.0\""
           },
           {
             "kind": "const",
@@ -388,6 +394,30 @@
             "name": "API_HEADERS_YOMAMA",
             "parent": "",
             "signature": "API_HEADERS_YOMAMA ="
+          },
+          {
+            "kind": "const",
+            "name": "API_URL_WITZAPI",
+            "parent": "",
+            "signature": "API_URL_WITZAPI = \"https://witzapi.de/api/joke/?limit=1&language=de\""
+          },
+          {
+            "kind": "const",
+            "name": "API_HEADERS_WITZAPI",
+            "parent": "",
+            "signature": "API_HEADERS_WITZAPI ="
+          },
+          {
+            "kind": "const",
+            "name": "API_URL_DEINEMUTTER",
+            "parent": "",
+            "signature": "API_URL_DEINEMUTTER = \"https://deine-mutter.timkley.dev/api\""
+          },
+          {
+            "kind": "const",
+            "name": "API_HEADERS_DEINEMUTTER",
+            "parent": "",
+            "signature": "API_HEADERS_DEINEMUTTER ="
           },
           {
             "kind": "const",
@@ -517,6 +547,18 @@
           },
           {
             "kind": "const",
+            "name": "PROVIDER_WITZAPI",
+            "parent": "",
+            "signature": "PROVIDER_WITZAPI = \"witzapi\""
+          },
+          {
+            "kind": "const",
+            "name": "PROVIDER_DEINEMUTTER",
+            "parent": "",
+            "signature": "PROVIDER_DEINEMUTTER = \"deine_mutter\""
+          },
+          {
+            "kind": "const",
             "name": "DEFAULT_PROVIDERS",
             "parent": "",
             "signature": "DEFAULT_PROVIDERS = ["
@@ -642,7 +684,10 @@
       }
     ]
   },
-  "tests": [],
+  "tests": [
+    "tests/__init__.py",
+    "tests/test_german_providers.py"
+  ],
   "operations": [
     ".github/workflows/release.yml",
     ".github/workflows/validate.yml"
@@ -655,8 +700,8 @@
     "tracked_files_only": true
   },
   "generated": {
-    "source_commit": "c02311386c72d74954b8e49f2bbf8676261b5b38",
-    "content_hash": "8c863f49de09b523",
+    "source_commit": "6c4891f00a7a8ee6e14cd5174b3303b761ecf49a",
+    "content_hash": "dc0c0364108d5ce1",
     "generator": "navgen"
   }
 }
